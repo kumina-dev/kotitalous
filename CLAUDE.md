@@ -19,6 +19,8 @@ A small private web app for a couple ("meiä kotitalous"). It starts as a shared
 - Not on the public internet. Exposed only inside the couple's Tailscale tailnet with `tailscale serve`.
 - No login screen. The current user is identified from the identity headers `tailscale serve` adds (`Tailscale-User-Login` etc.). Still to verify: both partners must be separate users in the tailnet for this to work.
 - No paid services or anything that needs a credit card.
+- No OAuth or own login system, by decision. The current user is resolved in one plug from the Tailscale identity headers; nothing else in the app reads the headers directly. If a login method is ever added, it goes behind the same plug.
+- The README must explain this decision: why there is no login page, how Tailscale identity works here, and the threat model (app reachable only inside the tailnet).
 
 ## Architecture rules
 
@@ -57,4 +59,4 @@ A small private web app for a couple ("meiä kotitalous"). It starts as a shared
 
 ## Open tasks
 
-- Remove daisyUI. It is loaded as a Tailwind plugin in `assets/css/app.css`, and the generated `core_components.ex` and layouts use its classes. Removing it means rewriting those components with plain Tailwind and the custom theme, not just deleting the plugin lines. Plan first.
+- Remove daisyUI. It comes in as a mix dependency (`{:daisyui, github: "saadeghi/daisyui"}` in `mix.exs`) and is loaded as a Tailwind plugin in `assets/css/app.css`. Its classes are used only in `lib/kotitalous_web/components/core_components.ex` and `layouts.ex`. Removal = drop the dep (unlock + clean), drop the plugin lines, rewrite those two files with plain Tailwind and the custom theme. Plan first.
